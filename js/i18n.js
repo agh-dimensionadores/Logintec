@@ -241,7 +241,7 @@ const LogintecI18n = (() => {
       'footer.rights': '© 2026 Logintec. Todos los derechos reservados.',
 
       'dim.meta.title': 'Volumetría – Logintec',
-      'dim.meta.description': 'Volumetría Logintec: dimensionadores AGH, Cubiscan, Conlida y CubeTape. Equipos de medición inteligente para optimizar espacio y costos en su operación logística.',
+      'dim.meta.description': 'Volumetría Logintec: dimensionadores Cubiscan y CubeTape. Equipos de medición inteligente para optimizar espacio y costos en su operación logística.',
       'dim.intro.label': 'Tecnología de medición inteligente',
       'dim.intro.title': '<span class="dim-hero__title-line">Medición precisa.</span><span class="dim-hero__title-line">Decisiones <span class="t-accent">inteligentes.</span></span>',
       'dim.intro.desc': 'Dimensionadores automáticos de volumen, peso y dimensiones que optimizan el espacio, reducen costos y mejoran la eficiencia en cada etapa de tu operación logística.',
@@ -682,7 +682,7 @@ const LogintecI18n = (() => {
       'footer.rights': '© 2026 Logintec. All rights reserved.',
 
       'dim.meta.title': 'Volumetry – Logintec',
-      'dim.meta.description': 'Logintec volumetry: AGH, Cubiscan, Conlida and CubeTape dimensioners. Smart measurement equipment to optimize space and costs in your logistics operation.',
+      'dim.meta.description': 'Logintec volumetry: Cubiscan and CubeTape dimensioners. Smart measurement equipment to optimize space and costs in your logistics operation.',
       'dim.intro.label': 'Smart measurement technology',
       'dim.intro.title': '<span class="dim-hero__title-line">Precise measurement.</span><span class="dim-hero__title-line">Smart <span class="t-accent">decisions.</span></span>',
       'dim.intro.desc': 'Automatic volume, weight and dimension scanners that optimize space, reduce costs and improve efficiency at every stage of your logistics operation.',
