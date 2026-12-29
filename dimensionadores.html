@@ -48,12 +48,12 @@
         <a href="servicios.html" data-i18n="nav.services">Servicios</a>
         <a href="empresa.html" data-i18n="nav.company">Empresa</a>
         <a href="dimensionadores.html" class="nav__active" data-i18n="nav.volumetry">Dimensionadores</a>
-        <a href="index.html#contacto" class="nav__mobile-cta" data-i18n="nav.contact">Contáctenos</a>
+        <a href="#contacto-dim" class="nav__mobile-cta" data-i18n="nav.contact">Contáctenos</a>
       </nav>
 
       <div class="header__actions">
         <a href="tel:+5491130118469" class="header__phone">+54 9 11 3011-8469</a>
-        <a href="index.html#contacto" class="hero-pill-btn hero-pill-btn--sm header__pill">
+        <a href="#contacto-dim" class="hero-pill-btn hero-pill-btn--sm header__pill">
           <span data-i18n="nav.contact">Contáctenos</span>
           <span class="hero-pill-btn__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -129,7 +129,7 @@
           </div>
 
           <div class="dim-hero__ctas">
-            <a href="index.html#contacto" class="dim-hero__btn dim-hero__btn--primary">
+            <a href="#contacto-dim" class="dim-hero__btn dim-hero__btn--primary">
               <span data-i18n="dim.intro.cta">Solicitar asesoramiento</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M17 7H9M17 7v8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -470,19 +470,238 @@
     </div>
     </div>
 
-    <!-- CTA -->
-    <section class="dim-cta dim-section" id="contacto-dim">
+    <!-- Quiz de contacto -->
+    <section class="dim-quiz dim-section" id="contacto-dim">
       <div class="container">
-        <div class="dim-cta__bar dim-reveal">
-          <div class="dim-cta__text">
-            <div class="dim-cta__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>
-            </div>
-            <p data-i18n="dim.cta.text">¿No sabés qué equipo necesitás? Nuestro equipo de especialistas te asesora para encontrar la mejor opción para tu operación.</p>
+        <div class="dim-quiz__card dim-reveal">
+          <div class="dim-quiz__header">
+            <span class="dim-quiz__eyebrow" data-i18n="dim.quiz.eyebrow">Asesoramiento</span>
+            <h2 class="dim-quiz__title" id="dimQuizTitle" data-i18n="dim.quiz.intent.title">¿Cómo podemos ayudarte?</h2>
+            <p class="dim-quiz__lead" id="dimQuizLead" data-i18n="dim.quiz.intent.lead">En menos de 2 minutos te orientamos a la mejor solución.</p>
           </div>
-          <a href="index.html#contacto" class="btn btn--accent btn--large dim-cta__btn">
-            <span data-i18n="dim.cta.btn">Hablá con un especialista</span>
-          </a>
+
+          <div class="dim-quiz__progress">
+            <div class="dim-quiz__progress-track" aria-hidden="true">
+              <span class="dim-quiz__progress-bar" id="dimQuizProgressBar"></span>
+            </div>
+            <p class="dim-quiz__progress-label" id="dimQuizProgressLabel">Paso 1 de 3</p>
+          </div>
+
+          <form class="dim-quiz__form" id="dimQuizForm" novalidate>
+            <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <fieldset class="dim-quiz__step is-active" data-step="intent">
+              <legend class="visually-hidden" data-i18n="dim.quiz.intent.title">¿Cómo podemos ayudarte?</legend>
+              <div class="dim-quiz__choices dim-quiz__choices--cards">
+                <label class="dim-quiz__choice dim-quiz__choice--card">
+                  <input type="radio" name="intent" value="dimensionar" />
+                  <span class="dim-quiz__choice-icon" aria-hidden="true">📦</span>
+                  <span class="dim-quiz__choice-copy">
+                    <strong data-i18n="dim.quiz.intent.dimensionar.title">Quiero dimensionar productos</strong>
+                    <span data-i18n="dim.quiz.intent.dimensionar.desc">Paquetes, bultos o pallets en tu operación</span>
+                  </span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--card">
+                  <input type="radio" name="intent" value="reunion" />
+                  <span class="dim-quiz__choice-icon" aria-hidden="true">🤝</span>
+                  <span class="dim-quiz__choice-copy">
+                    <strong data-i18n="dim.quiz.intent.reunion.title">Quiero coordinar una reunión</strong>
+                    <span data-i18n="dim.quiz.intent.reunion.desc">Charla comercial o técnica con el equipo</span>
+                  </span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--card">
+                  <input type="radio" name="intent" value="info" />
+                  <span class="dim-quiz__choice-icon" aria-hidden="true">📋</span>
+                  <span class="dim-quiz__choice-copy">
+                    <strong data-i18n="dim.quiz.intent.info.title">Quiero recibir más información</strong>
+                    <span data-i18n="dim.quiz.intent.info.desc">Catálogo, casos de uso o datos técnicos</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="dim-quiz__step" data-step="measure" hidden>
+              <legend class="visually-hidden" data-i18n="dim.quiz.measure.title">¿Qué necesitás medir o gestionar?</legend>
+              <div class="dim-quiz__choices dim-quiz__choices--pills">
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="radio" name="measure" value="pallets" />
+                  <span data-i18n="dim.quiz.measure.pallets">Pallets</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="radio" name="measure" value="cajas" />
+                  <span data-i18n="dim.quiz.measure.cajas">Cajas / paquetes</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="radio" name="measure" value="irregulares" />
+                  <span data-i18n="dim.quiz.measure.irregulares">Sueltos / irregulares</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="radio" name="measure" value="otro" />
+                  <span data-i18n="dim.quiz.other">Otro</span>
+                </label>
+              </div>
+              <div class="form-group dim-quiz__other" data-other-for="measure" hidden>
+                <label for="measureOther" data-i18n="dim.quiz.otherDetail">Contanos un poco más</label>
+                <input type="text" id="measureOther" name="measureOther" data-i18n-placeholder="dim.quiz.otherPlaceholder" placeholder="Describí qué necesitás medir" />
+              </div>
+            </fieldset>
+
+            <fieldset class="dim-quiz__step" data-step="place" hidden>
+              <legend class="visually-hidden" data-i18n="dim.quiz.place.title">¿Dónde se va a usar?</legend>
+              <div class="dim-quiz__choices dim-quiz__choices--pills">
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="radio" name="place" value="deposito" />
+                  <span data-i18n="dim.quiz.place.deposito">Depósito</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="radio" name="place" value="xdocking" />
+                  <span data-i18n="dim.quiz.place.xdocking">X-Docking</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="radio" name="place" value="produccion" />
+                  <span data-i18n="dim.quiz.place.produccion">Producción</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="radio" name="place" value="otro" />
+                  <span data-i18n="dim.quiz.other">Otro</span>
+                </label>
+              </div>
+              <div class="form-group dim-quiz__other" data-other-for="place" hidden>
+                <label for="placeOther" data-i18n="dim.quiz.otherDetail">Contanos un poco más</label>
+                <input type="text" id="placeOther" name="placeOther" data-i18n-placeholder="dim.quiz.place.otherPlaceholder" placeholder="Indicá dónde se va a usar" />
+              </div>
+            </fieldset>
+
+            <fieldset class="dim-quiz__step" data-step="plant" hidden>
+              <legend class="visually-hidden" data-i18n="dim.quiz.plant.title">¿Qué tenés hoy en planta?</legend>
+              <div class="dim-quiz__choices dim-quiz__choices--pills">
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="checkbox" name="plant" value="balanza" />
+                  <span data-i18n="dim.quiz.plant.balanza">Balanza</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="checkbox" name="plant" value="sistemas" />
+                  <span data-i18n="dim.quiz.plant.sistemas">WMS / ERP / TMS</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="checkbox" name="plant" value="cinta" />
+                  <span data-i18n="dim.quiz.plant.cinta">Cinta transportadora</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="checkbox" name="plant" value="otro" />
+                  <span data-i18n="dim.quiz.other">Otro</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="checkbox" name="plant" value="ninguno" />
+                  <span data-i18n="dim.quiz.plant.ninguno">Ninguno</span>
+                </label>
+              </div>
+              <div class="form-group dim-quiz__other" data-other-for="plant" hidden>
+                <label for="plantOther" data-i18n="dim.quiz.otherDetail">Contanos un poco más</label>
+                <input type="text" id="plantOther" name="plantOther" data-i18n-placeholder="dim.quiz.plant.otherPlaceholder" placeholder="Indicá qué más tenés en planta" />
+              </div>
+            </fieldset>
+
+            <fieldset class="dim-quiz__step" data-step="volume" hidden>
+              <legend class="visually-hidden" data-i18n="dim.quiz.volume.title">Volumen de operación</legend>
+              <div class="dim-quiz__choices dim-quiz__choices--pills">
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="radio" name="volume" value="bajo" />
+                  <span data-i18n="dim.quiz.volume.bajo">Bajo (&lt;500 paquetes/día)</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="radio" name="volume" value="medio" />
+                  <span data-i18n="dim.quiz.volume.medio">Medio (hasta 3500 paquetes/día)</span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--pill">
+                  <input type="radio" name="volume" value="alto" />
+                  <span data-i18n="dim.quiz.volume.alto">Alto (&gt;3500 paquetes/día)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="dim-quiz__step" data-step="next" hidden>
+              <legend class="visually-hidden" data-i18n="dim.quiz.next.title">¿Cómo preferís avanzar?</legend>
+              <div class="dim-quiz__choices dim-quiz__choices--cards">
+                <label class="dim-quiz__choice dim-quiz__choice--card">
+                  <input type="radio" name="next" value="tecnica" />
+                  <span class="dim-quiz__choice-icon" aria-hidden="true">📄</span>
+                  <span class="dim-quiz__choice-copy">
+                    <strong data-i18n="dim.quiz.next.tecnica.title">Solicitar información técnica</strong>
+                    <span data-i18n="dim.quiz.next.tecnica.desc">Especificaciones, fichas o documentación</span>
+                  </span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--card">
+                  <input type="radio" name="next" value="videollamada" />
+                  <span class="dim-quiz__choice-icon" aria-hidden="true">📹</span>
+                  <span class="dim-quiz__choice-copy">
+                    <strong data-i18n="dim.quiz.next.videollamada.title">Coordinar una videollamada</strong>
+                    <span data-i18n="dim.quiz.next.videollamada.desc">Te contactamos para acordar día y hora</span>
+                  </span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--card">
+                  <input type="radio" name="next" value="visita" />
+                  <span class="dim-quiz__choice-icon" aria-hidden="true">🏢</span>
+                  <span class="dim-quiz__choice-copy">
+                    <strong data-i18n="dim.quiz.next.visita.title">Organizar una visita</strong>
+                    <span data-i18n="dim.quiz.next.visita.desc">Visita técnica en tu planta</span>
+                  </span>
+                </label>
+                <label class="dim-quiz__choice dim-quiz__choice--card">
+                  <input type="radio" name="next" value="consulta" />
+                  <span class="dim-quiz__choice-icon" aria-hidden="true">💬</span>
+                  <span class="dim-quiz__choice-copy">
+                    <strong data-i18n="dim.quiz.next.consulta.title">Hacernos una consulta en particular</strong>
+                    <span data-i18n="dim.quiz.next.consulta.desc">Contanos qué necesitás resolver</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="dim-quiz__step" data-step="contact" hidden>
+              <legend class="visually-hidden" data-i18n="dim.quiz.contact.title">Tus datos</legend>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dimNombre" data-i18n="form.name">Nombre</label>
+                  <input type="text" id="dimNombre" name="nombre" required data-i18n-placeholder="form.namePlaceholder" placeholder="Su nombre" />
+                </div>
+                <div class="form-group">
+                  <label for="dimEmpresa" data-i18n="form.company">Empresa</label>
+                  <input type="text" id="dimEmpresa" name="empresa" data-i18n-placeholder="form.companyPlaceholder" placeholder="Su empresa" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dimEmail" data-i18n="form.email">Email</label>
+                  <input type="email" id="dimEmail" name="email" required data-i18n-placeholder="form.emailPlaceholder" placeholder="email@empresa.com" />
+                </div>
+                <div class="form-group">
+                  <label for="dimTelefono" data-i18n="dim.quiz.phone">Teléfono</label>
+                  <input type="tel" id="dimTelefono" name="telefono" data-i18n-placeholder="dim.quiz.phonePlaceholder" placeholder="Su teléfono" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="dimMensaje" data-i18n="form.message">Mensaje</label>
+                <textarea id="dimMensaje" name="mensaje" rows="4" data-i18n-placeholder="dim.quiz.messagePlaceholder" placeholder="Si querés, sumá algún detalle extra..."></textarea>
+              </div>
+              <div class="form-recaptcha" id="dimRecaptchaWidget"></div>
+            </fieldset>
+
+            <p class="dim-quiz__error" id="dimQuizError" hidden></p>
+            <p class="form-status" id="dimQuizStatus" role="status" aria-live="polite" hidden></p>
+
+            <div class="dim-quiz__nav">
+              <button type="button" class="btn dim-quiz__back" id="dimQuizBack" hidden>
+                <span data-i18n="dim.quiz.back">Atrás</span>
+              </button>
+              <button type="button" class="btn btn--accent dim-quiz__continue" id="dimQuizContinue">
+                <span data-i18n="dim.quiz.continue">Continuar</span>
+              </button>
+              <button type="submit" class="btn btn--accent dim-quiz__submit" id="dimQuizSubmit" hidden>
+                <span data-i18n="form.submit">Enviar consulta</span>
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -522,6 +741,7 @@
     </div>
   </footer>
 
+  <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit" async defer></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>

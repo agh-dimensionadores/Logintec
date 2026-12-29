@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDramaticSectionReveal();
   initDimensionadoresReveal();
   initContactForm();
+  initDimQuiz();
   initSmoothAnchors();
   initNavActive();
   initHeroRotate();
@@ -403,11 +404,17 @@ const RECAPTCHA_SITE_KEY = '6LffZl4tAAAAAOHekxyuC0CdcJa9NUxKlu8ym0ff';
 let recaptchaWidgetId = null;
 
 window.onRecaptchaLoad = function onRecaptchaLoad() {
+  const quizForm = document.getElementById('dimQuizForm');
+  if (quizForm && quizForm.dataset.step !== 'contact') return;
   renderRecaptcha();
 };
 
+function getRecaptchaEl() {
+  return document.getElementById('recaptchaWidget') || document.getElementById('dimRecaptchaWidget');
+}
+
 function renderRecaptcha() {
-  const el = document.getElementById('recaptchaWidget');
+  const el = getRecaptchaEl();
   if (!el || typeof grecaptcha === 'undefined' || !grecaptcha.render) return;
 
   const lang = typeof LogintecI18n !== 'undefined' && LogintecI18n.getLang
@@ -484,12 +491,6 @@ function initContactForm() {
       return;
     }
 
-    const interestLabels = {
-      logistica: LogintecI18n.t('form.interest.logistics'),
-      cubiscan: LogintecI18n.t('form.interest.cubiscan'),
-    };
-    const interestLabel = interestLabels[data.interes] || data.interes;
-
     const originalText = btn.textContent;
     btn.textContent = LogintecI18n.t('form.submitting');
     btn.disabled = true;
@@ -510,10 +511,9 @@ function initContactForm() {
           name: data.nombre,
           email: data.email,
           company: data.empresa || 'N/A',
-          interest: interestLabel,
           message: data.mensaje,
           'g-recaptcha-response': captchaToken,
-          _subject: `Consulta Logintec – ${interestLabel}`,
+          _subject: 'Consulta Logintec',
           _template: 'table',
           _captcha: 'false',
         }),
@@ -1001,4 +1001,336 @@ function initEquiposDetail() {
     if (openCard && detail.classList.contains('is-open')) fillFromCard(openCard);
     if (els.closeBtn) els.closeBtn.setAttribute('aria-label', tEq('dim.equipos.close', 'Cerrar'));
   });
+}
+
+function initDimQuiz() {
+  const form = document.getElementById('dimQuizForm');
+  if (!form) return;
+
+  const titleEl = document.getElementById('dimQuizTitle');
+  const leadEl = document.getElementById('dimQuizLead');
+  const progressBar = document.getElementById('dimQuizProgressBar');
+  const progressLabel = document.getElementById('dimQuizProgressLabel');
+  const errorEl = document.getElementById('dimQuizError');
+  const statusEl = document.getElementById('dimQuizStatus');
+  const backBtn = document.getElementById('dimQuizBack');
+  const continueBtn = document.getElementById('dimQuizContinue');
+  const submitBtn = document.getElementById('dimQuizSubmit');
+  const messageField = document.getElementById('dimMensaje');
+
+  const t = (key) => LogintecI18n.t(key);
+
+  const stepMeta = {
+    intent: { title: 'dim.quiz.intent.title', lead: 'dim.quiz.intent.lead' },
+    measure: { title: 'dim.quiz.measure.title', lead: 'dim.quiz.measure.kicker' },
+    place: { title: 'dim.quiz.place.title', lead: '' },
+    plant: { title: 'dim.quiz.plant.title', lead: 'dim.quiz.plant.hint' },
+    volume: { title: 'dim.quiz.volume.title', lead: '' },
+    next: { title: 'dim.quiz.next.title', lead: 'dim.quiz.next.lead' },
+    contact: { title: 'dim.quiz.contact.title', lead: 'dim.quiz.contact.lead' },
+  };
+
+  const labelKeys = {
+    intent: {
+      dimensionar: 'dim.quiz.intent.dimensionar.title',
+      reunion: 'dim.quiz.intent.reunion.title',
+      info: 'dim.quiz.intent.info.title',
+    },
+    measure: {
+      pallets: 'dim.quiz.measure.pallets',
+      cajas: 'dim.quiz.measure.cajas',
+      irregulares: 'dim.quiz.measure.irregulares',
+      otro: 'dim.quiz.other',
+    },
+    place: {
+      deposito: 'dim.quiz.place.deposito',
+      xdocking: 'dim.quiz.place.xdocking',
+      produccion: 'dim.quiz.place.produccion',
+      otro: 'dim.quiz.other',
+    },
+    plant: {
+      balanza: 'dim.quiz.plant.balanza',
+      sistemas: 'dim.quiz.plant.sistemas',
+      cinta: 'dim.quiz.plant.cinta',
+      otro: 'dim.quiz.other',
+      ninguno: 'dim.quiz.plant.ninguno',
+    },
+    volume: {
+      bajo: 'dim.quiz.volume.bajo',
+      medio: 'dim.quiz.volume.medio',
+      alto: 'dim.quiz.volume.alto',
+    },
+    next: {
+      tecnica: 'dim.quiz.next.tecnica.title',
+      videollamada: 'dim.quiz.next.videollamada.title',
+      visita: 'dim.quiz.next.visita.title',
+      consulta: 'dim.quiz.next.consulta.title',
+    },
+  };
+
+  let currentStep = 'intent';
+
+  const selectedValue = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value || '';
+  const selectedValues = (name) =>
+    [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((input) => input.value);
+
+  const getSteps = () =>
+    selectedValue('intent') === 'dimensionar'
+      ? ['intent', 'measure', 'place', 'plant', 'volume', 'next', 'contact']
+      : ['intent', 'next', 'contact'];
+
+  const labelFor = (group, value) => {
+    const key = labelKeys[group]?.[value];
+    return key ? t(key) : value;
+  };
+
+  const setError = (message) => {
+    if (!errorEl) return;
+    errorEl.textContent = message || '';
+    errorEl.hidden = !message;
+  };
+
+  const setStatus = (type, message) => {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.className = `form-status form-status--${type}`;
+    statusEl.hidden = !message;
+  };
+
+  const toggleOther = (name) => {
+    const wrap = form.querySelector(`[data-other-for="${name}"]`);
+    if (!wrap) return;
+    const show = name === 'plant' ? selectedValues('plant').includes('otro') : selectedValue(name) === 'otro';
+    wrap.hidden = !show;
+  };
+
+  const updateCopy = () => {
+    const meta = stepMeta[currentStep];
+    titleEl.textContent = t(meta.title);
+    titleEl.setAttribute('data-i18n', meta.title);
+
+    if (meta.lead) {
+      leadEl.hidden = false;
+      leadEl.textContent = t(meta.lead);
+      leadEl.setAttribute('data-i18n', meta.lead);
+    } else {
+      leadEl.hidden = true;
+      leadEl.removeAttribute('data-i18n');
+    }
+
+    const steps = getSteps();
+    const current = Math.max(1, steps.indexOf(currentStep) + 1);
+    const total = steps.length;
+    progressBar.style.width = `${(current / total) * 100}%`;
+    progressLabel.textContent = t('dim.quiz.progress')
+      .replace('{current}', String(current))
+      .replace('{total}', String(total));
+
+    if (currentStep === 'contact') {
+      const needsMessage = selectedValue('next') === 'consulta';
+      messageField.required = needsMessage;
+      messageField.placeholder = needsMessage ? t('dim.quiz.messageRequired') : t('dim.quiz.messagePlaceholder');
+    }
+  };
+
+  const showStep = (step) => {
+    currentStep = step;
+    form.dataset.step = step;
+
+    form.querySelectorAll('.dim-quiz__step').forEach((fieldset) => {
+      const active = fieldset.dataset.step === step;
+      fieldset.hidden = !active;
+      fieldset.classList.toggle('is-active', active);
+    });
+
+    const steps = getSteps();
+    backBtn.hidden = steps.indexOf(step) <= 0;
+    continueBtn.hidden = step === 'contact';
+    submitBtn.hidden = step !== 'contact';
+
+    if (step === 'contact' && typeof grecaptcha !== 'undefined') {
+      renderRecaptcha();
+    }
+
+    updateCopy();
+    setError('');
+    setStatus('', '');
+  };
+
+  const validateStep = (step) => {
+    if (step === 'intent' && !selectedValue('intent')) return t('dim.quiz.error.choice');
+
+    if (step === 'measure') {
+      if (!selectedValue('measure')) return t('dim.quiz.error.choice');
+      if (selectedValue('measure') === 'otro' && !form.measureOther.value.trim()) return t('dim.quiz.error.other');
+    }
+
+    if (step === 'place') {
+      if (!selectedValue('place')) return t('dim.quiz.error.choice');
+      if (selectedValue('place') === 'otro' && !form.placeOther.value.trim()) return t('dim.quiz.error.other');
+    }
+
+    if (step === 'plant') {
+      const plants = selectedValues('plant');
+      if (!plants.length) return t('dim.quiz.error.plant');
+      if (plants.includes('otro') && !form.plantOther.value.trim()) return t('dim.quiz.error.other');
+    }
+
+    if (step === 'volume' && !selectedValue('volume')) return t('dim.quiz.error.choice');
+    if (step === 'next' && !selectedValue('next')) return t('dim.quiz.error.choice');
+
+    if (step === 'contact') {
+      if (!form.nombre.value.trim() || !form.email.value.trim()) return t('dim.quiz.error.contact');
+      if (selectedValue('next') === 'consulta' && !form.mensaje.value.trim()) return t('dim.quiz.error.message');
+    }
+
+    return '';
+  };
+
+  const goNext = () => {
+    const error = validateStep(currentStep);
+    if (error) {
+      setError(error);
+      return;
+    }
+    const steps = getSteps();
+    const index = steps.indexOf(currentStep);
+    if (index < steps.length - 1) showStep(steps[index + 1]);
+  };
+
+  form.querySelectorAll('input[name="plant"]').forEach((input) => {
+    input.addEventListener('change', () => {
+      if (input.value === 'ninguno' && input.checked) {
+        form.querySelectorAll('input[name="plant"]').forEach((other) => {
+          if (other !== input) other.checked = false;
+        });
+      } else if (input.checked) {
+        const none = form.querySelector('input[name="plant"][value="ninguno"]');
+        if (none) none.checked = false;
+      }
+      toggleOther('plant');
+    });
+  });
+
+  ['measure', 'place'].forEach((name) => {
+    form.querySelectorAll(`input[name="${name}"]`).forEach((input) => {
+      input.addEventListener('change', () => toggleOther(name));
+    });
+  });
+
+  continueBtn.addEventListener('click', goNext);
+  backBtn.addEventListener('click', () => {
+    const steps = getSteps();
+    const index = steps.indexOf(currentStep);
+    if (index > 0) showStep(steps[index - 1]);
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const error = validateStep('contact');
+    if (error) {
+      setError(error);
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (data._honey) return;
+
+    const captchaToken = getRecaptchaToken();
+    if (!captchaToken) {
+      setStatus('error', t('form.captchaError'));
+      return;
+    }
+
+    const plants = selectedValues('plant').map((value) => {
+      const label = labelFor('plant', value);
+      return value === 'otro' && data.plantOther ? `${label}: ${data.plantOther}` : label;
+    });
+
+    const measureLabel =
+      data.measure === 'otro' && data.measureOther
+        ? `${labelFor('measure', 'otro')}: ${data.measureOther}`
+        : labelFor('measure', data.measure);
+    const placeLabel =
+      data.place === 'otro' && data.placeOther
+        ? `${labelFor('place', 'otro')}: ${data.placeOther}`
+        : labelFor('place', data.place);
+
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = t('form.submitting');
+    setStatus('', '');
+
+    try {
+      if (window.location.protocol === 'file:') {
+        throw new Error('needs_server');
+      }
+
+      const payload = {
+        name: data.nombre,
+        email: data.email,
+        company: data.empresa || 'N/A',
+        phone: data.telefono || 'N/A',
+        intent: labelFor('intent', data.intent),
+        next_step: labelFor('next', data.next),
+        message: data.mensaje || 'N/A',
+        'g-recaptcha-response': captchaToken,
+        _subject: `Consulta volumetría – ${labelFor('intent', data.intent)}`,
+        _template: 'table',
+        _captcha: 'false',
+      };
+
+      if (data.intent === 'dimensionar') {
+        payload.measure = measureLabel;
+        payload.place = placeLabel;
+        payload.plant = plants.join(', ') || 'N/A';
+        payload.volume = labelFor('volume', data.volume);
+      }
+
+      const response = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_ID}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json().catch(() => ({}));
+      const messageText = String(result.message || '').toLowerCase();
+
+      if (messageText.includes('activation') || messageText.includes('activate')) {
+        setStatus('error', t('form.activate'));
+        return;
+      }
+
+      if (!response.ok || !(result && (result.success === true || result.success === 'true'))) {
+        throw new Error(result.message || 'Error al enviar');
+      }
+
+      form.reset();
+      recaptchaWidgetId = null;
+      ['measure', 'place', 'plant'].forEach(toggleOther);
+      showStep('intent');
+      setStatus('success', t('form.success'));
+    } catch (err) {
+      resetRecaptcha();
+      if (err && err.message === 'needs_server') {
+        setStatus('error', t('form.needsServer'));
+      } else {
+        setStatus('error', t('form.error'));
+      }
+    } finally {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.addEventListener('languagechange', () => {
+    updateCopy();
+    if (currentStep === 'contact' && typeof grecaptcha !== 'undefined') renderRecaptcha();
+  });
+
+  showStep('intent');
 }
